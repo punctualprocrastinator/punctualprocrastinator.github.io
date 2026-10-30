@@ -3,6 +3,7 @@ AI Safety Researcher | Mechanistic Interpretability | Adversarial Robustness | W
 Email: dubeyjiworks@gmail.com
 Website: https://punctualprocrastinator.github.io
 GitHub: https://github.com/punctualprocrastinator
+Google Scholar: https://scholar.google.com/citations?user=Q7YqKA4AAAAJ&hl=en
 LinkedIn: https://linkedin.com/in/syntaxsavant
 
 SUMMARY
@@ -75,7 +76,7 @@ Accepted
 4. When Does Synthetic Relational Data Teach Models to Use Relations? Tracing Predictive Structure from Pretraining Data to Model Behavior. S. Dubey, M. Bouadi, N. Bouarour, V. Kulkarni, A. Tanna, V. K. Sankarapu. ATTRIB Workshop, NeurIPS 2026. Code: https://github.com/punctualprocrastinator/rt-generator-attribution
 5. From Behavior to Provenance: Attributing Tabular Foundation Models to Synthetic Pretraining Data. M. Bouadi, N. Bouarour, S. Dubey, A. Tanna, V. K. Sankarapu. ATTRIB Workshop, NeurIPS 2026.
 6. Toxin Circuits in ESM-2: Mechanistic Interpretability for Biosecurity Screening. M. Wadhwa*, S. Dubey*. GenBio Workshop, ICML 2026. https://openreview.net/forum?id=Nb3y9BzCOi
-7. What You Pretrain On Matters: Synthetic Task Distributions Determine Tabular Foundation Model Quality. M. Bouadi, N. Bouarour, V. Kulkarni, S. Dubey, A. Tanna, V. K. Sankarapu. FMSD Workshop, ICML 2026. arXiv:2605.18971 (as "Shaping the Prior").
+7. What You Pretrain On Matters: Synthetic Task Distributions Determine Tabular Foundation Model Quality. M. Bouadi, N. Bouarour, V. Kulkarni, S. Dubey, A. Tanna, V. K. Sankarapu. FMSD Workshop, ICML 2026. arXiv:2605.18971 (as "Shaping the Prior"). Amazon's Mitra-v2 (arXiv:2609.04540) implements a variant of our Hybrid SCM generator and cites this paper.
 8. Loss Landscape Response to Adversarial Perturbation Is Architecture-Dependent: Comparing ViT and ResNet. S. Dubey, J. Hoelscher-Obermaier. TAIS 2026, Oxford.
 9. Physics-Informed Neural Operators with Multi-Method Explainability for Ocean Temperature Prediction. S. Dubey. XAI4Science Workshop, AAAI 2026.
 10. Spectral Regularization as a Safety-Critical Inductive Bias. S. Dubey. Reliable ML Workshop, NeurIPS 2025.
