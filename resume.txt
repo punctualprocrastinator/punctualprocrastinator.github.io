@@ -35,7 +35,7 @@ Website: https://caish.org/mars
 
 AI Researcher, Tabular Foundation Models Lab
 Lexsi Labs
-2026 - Present
+2026
 Website: https://www.lexsi.ai
 - Capability research on tabular foundation models: attributing model behavior to synthetic pretraining data. Two papers at the ATTRIB workshop at NeurIPS 2026 (first author on one) and one at FMSD at ICML 2026.
 - Amazon's Mitra-v2 (arXiv:2609.04540) implements a variant of the Hybrid SCM generator from our FMSD paper and cites it.
