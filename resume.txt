@@ -46,6 +46,7 @@ Redarc Labs, Delhi
 Website: https://redarclabs.com
 - AI safety research lab, co-founded with Manan Wadhwa; all our joint papers come from it.
 - Started with interpretability for existential risk (four accepted workshop papers in 2026, one under review). Now focused on control and interpretability for non-model capability gains: what an agent can do because of its harness rather than its weights.
+- Raised US$14,000 from Lightcone Commons to fund the lab's research.
 - Run a six-person research fellowship. Cohort 01 thesis: expressed confidence in LLMs is separable from internal knowledge. Mentoring three first-author projects; two papers under review at NeurIPS 2026 workshops.
 - Wrote and teach Redarc Fellows, an eight-session mechanistic interpretability curriculum taught with PyTorch hooks and Hugging Face directly, with no interpretability library in the stack.
 
