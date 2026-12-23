@@ -988,6 +988,20 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
     color: var(--accent);
 }
 .cv-item .milestone { font-size: 0.88rem; }
+
+/* CV entry titles were a bold run of body text, which left the page with
+   no heading between the section label and the prose. They are headings
+   now, set a step below a paper title because a CV is read densely. */
+.cv-item h3.role {
+    font-size: 1.15rem;
+    line-height: 1.35;
+    margin: 0 0 0.1rem;
+}
+.cv-item .role-suffix {
+    font-weight: 400;
+    color: var(--muted);
+}
+.cv-item .role-meta { margin: 0 0 0.5rem; }
 .cv-item .when { line-height: 1.5; }
 
 /* ------------------------------ link notes -------------------- */
