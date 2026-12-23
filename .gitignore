@@ -3,3 +3,7 @@ my photo.jpg
 
 # local artwork preview sheet, not part of the site
 art-preview.html
+
+# Impeccable design-tool local state; the shared config is kept.
+.impeccable/hook.cache.json
+.impeccable/config.local.json

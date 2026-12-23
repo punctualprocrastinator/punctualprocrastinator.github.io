@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "resume.html"
+        ],
+        "createdAt": "2026-12-23T17:55:09.739Z",
+        "reason": "CV entry titles are h3 at 18.4px on purpose: a heading at the 1.25x step (21.25px+) wraps every entry name onto two lines in this narrow column, which costs more over twelve entries than the size step is worth."
+      }
+    ]
+  }
+}
