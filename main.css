@@ -385,8 +385,10 @@ h1 a:hover { background: none; }
     border-bottom: 1px solid transparent;
 }
 #sitenav a:hover { border-bottom-color: var(--accent); background: none; }
-#sitenav [aria-current="true"],
-#sitenav [aria-current="page"] {
+#sitenav a[aria-current="true"]:link,
+#sitenav a[aria-current="true"]:visited,
+#sitenav a[aria-current="page"]:link,
+#sitenav a[aria-current="page"]:visited {
     color: var(--accent);
     padding-bottom: 2px;
     border-bottom: 1px solid var(--accent);
@@ -429,6 +431,7 @@ main > h2,
 main > h3,
 main > h4,
 main > .pub,
+#papers > .pub,
 main > .entries,
 main > .cv-item,
 main > blockquote {
@@ -783,7 +786,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
 
 /* Equal-contribution footnote under a publication list. */
 .footnote {
-    margin: -0.6rem auto 0;
+    margin: 0 auto 1.5rem;
     max-width: var(--measure);
     font-family: var(--mono);
     font-size: 0.66rem;
