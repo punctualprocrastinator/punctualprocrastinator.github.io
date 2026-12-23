@@ -23,7 +23,10 @@
 if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <script src="app.js?v=27" defer></script>
 <!-- Motion, as an enhancement: a module, so it defers by itself and old
-     browsers skip it. The page is complete without it. -->
+     browsers skip it. The page is complete without it. The preload is so
+     the engine is fetched alongside motion.js rather than after it; both
+     sit behind the page's own content either way. -->
+<link rel="modulepreload" href="vendor/anime.esm.min.js">
 <script type="module" src="motion.js?v=27"></script>
 <!-- Visitor counts: GoatCounter, no cookies. Dashboard at punctualprocrastinator.goatcounter.com -->
 <script data-goatcounter="https://punctualprocrastinator.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
