@@ -468,6 +468,7 @@ main > ol,
 main > h2,
 main > h3,
 main > h4,
+main > h3.sub,
 main > .pub,
 #papers > .pub,
 main > .entries,
@@ -506,15 +507,18 @@ h2 {
     color: var(--accent);
 }
 
+/* Item titles: the dominant heading in the content, so it has to beat
+   body text on size and not only on weight. One size for the role,
+   wherever it appears. */
 h3 {
     margin: 0 0 0.2rem;
     font-weight: 600;
-    font-size: 1.15rem;
+    font-size: 1.35rem;
     line-height: 1.3;
     letter-spacing: -0.005em;
 }
 
-h4 {
+h4, h3.sub {
     margin: 2rem auto 0.4rem;
     font-family: var(--mono);
     font-size: var(--label-sm);
@@ -661,7 +665,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
 }
 .intro p { text-align: left; margin-bottom: 0; }
 .intro-side p + p { margin-top: 0.9rem; }
-.intro .intro-side h4:first-child { margin-top: 0; }
+.intro .intro-side h4:first-child, .intro .intro-side h3.sub:first-child { margin-top: 0; }
 @media (max-width: 34rem) {
     .intro { grid-template-columns: 1fr; gap: 1.2rem; }
     .intro-photo { max-width: 12rem; }
@@ -746,7 +750,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
     margin: 0 0 0.9rem;
     padding-bottom: 0.7rem;
     border-bottom: 1px solid var(--hairline);
-    font-size: 1.1rem;
+    font-size: 1.2rem;
 }
 .paper-dialog p { text-align: left; margin-bottom: 0.9rem; }
 .paper-dialog .links { font-family: var(--mono); font-size: var(--label-xs); letter-spacing: 0.1em; text-transform: uppercase; }
@@ -850,7 +854,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
 .pub .links a:hover { color: var(--accent); }
 
 /* Unrefereed items: no venue line, so the title carries less weight. */
-.pub.informal h3 { font-weight: 500; font-size: 1.05rem; }
+.pub.informal h3 { font-weight: 500; font-size: 1.15rem; }
 
 /* How many of the papers the current filter is showing. Empty, and so
    invisible, until the script fills it in. */
@@ -917,8 +921,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
 .log:last-of-type { border-bottom: 0; }
 .log h3 {
     margin-bottom: 0.3rem;
-    font-size: 1.2rem;
-}
+    }
 .log .when {
     display: block;
     margin-bottom: 0.8rem;
@@ -1019,11 +1022,12 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
     text-decoration-color: var(--rule);
 }
 .pub h3 a:hover { color: var(--accent); background: none; }
-.facts .k a:link, .facts .k a:visited, h4 a:link, h4 a:visited {
+.facts .k a:link, .facts .k a:visited,
+h4 a:link, h4 a:visited, h3.sub a:link, h3.sub a:visited {
     color: inherit;
     text-decoration-color: var(--rule);
 }
-.facts .k a:hover, h4 a:hover { color: var(--accent); background: none; }
+.facts .k a:hover, h4 a:hover, h3.sub a:hover { color: var(--accent); background: none; }
 
 /* ------------------------------ footer ------------------------ */
 
