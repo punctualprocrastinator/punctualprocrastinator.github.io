@@ -53,6 +53,19 @@
 
     --measure: 36rem;              /* the reading column */
     --page:    50rem;              /* the full page, for blocks that break out */
+
+    /* Three label sizes, and only three. The mono labels had drifted to
+       nine values between 9.9px and 11.5px - steps of a third of a pixel,
+       which nobody can see and which left nothing consistent. These are
+       far enough apart to read as different jobs, and the smallest still
+       clears the 12px floor where letterspaced caps start to break down.
+          xs  dense metadata: footnotes, captions, link rows
+          sm  the workhorse: venues, dates, keys, buttons, contact
+          md  navigation and section headings */
+    --label-xs: 0.75rem;           /* 12px */
+    --label-sm: 0.8125rem;         /* 13px */
+    --label-md: 0.875rem;          /* 14px */
+
     color-scheme: light dark;
 }
 
@@ -264,6 +277,20 @@ body {
    subject (--focus is where the band starts, as a share of the drawing's
    height). Nothing ever sits behind the text. Home keeps it in the corner
    beside the photo, where there is room. */
+/* Short nav labels from tablet down: at full length the six items wrap
+   to a second row here. The dropped word stays readable to screen
+   readers. */
+@media (max-width: 64rem) {
+    .nav-long {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
 @media (max-width: 64rem) {
     .artwork {
         position: relative;
@@ -300,12 +327,15 @@ body {
         aspect-ratio: 420 / 960;
         margin: 0;
         overflow: visible;
-        opacity: calc(var(--art-opacity) * 0.8);
-        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 55%),
-                            linear-gradient(to bottom, #000 55%, transparent 100%);
+        opacity: calc(var(--art-opacity) * 0.62);
+        /* There is no free margin left at this width, so the seed head
+           stays as a corner mark and the stem is faded out well before
+           it reaches the bio. The old stop let it run the whole column. */
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 62%),
+                            linear-gradient(to bottom, #000 26%, transparent 52%);
         -webkit-mask-composite: source-in;
-                mask-image: linear-gradient(to right, transparent 0%, #000 55%),
-                            linear-gradient(to bottom, #000 55%, transparent 100%);
+                mask-image: linear-gradient(to right, transparent 0%, #000 62%),
+                            linear-gradient(to bottom, #000 26%, transparent 52%);
                 mask-composite: intersect;
     }
     body[data-art="home"] .artwork svg { width: 100%; height: 100%; transform: none; }
@@ -331,7 +361,7 @@ h1 .subtitle {
     display: block;
     margin-top: 0.6rem;
     font-family: var(--mono);
-    font-size: 0.78rem;
+    font-size: var(--label-md);
     font-weight: 400;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -340,12 +370,20 @@ h1 .subtitle {
 h1 a:link, h1 a:visited { color: inherit; text-decoration: none; }
 h1 a:hover { background: none; }
 
+/* One focus ring for every control on the site: the toggle used to fall
+   back to the browser's own, which matched nothing else. */
+a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 1px;
+}
+
 #theme-toggle {
     position: absolute;
     top: 1.1rem;
     right: 0;
     font-family: var(--mono);
-    font-size: 0.68rem;
+    font-size: var(--label-sm);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--muted);
@@ -373,7 +411,7 @@ h1 a:hover { background: none; }
     max-width: none;
     list-style: none;
     font-family: var(--mono);
-    font-size: 0.72rem;
+    font-size: var(--label-md);
     letter-spacing: 0.13em;
     text-transform: uppercase;
 }
@@ -405,7 +443,7 @@ h1 a:hover { background: none; }
     margin-top: 0.35rem;
     padding-top: 0.45rem;
     border-top: 1px solid var(--hairline);
-    font-size: 0.64rem;
+    font-size: var(--label-xs);
     letter-spacing: 0.12em;
     color: var(--muted);
 }
@@ -443,13 +481,25 @@ main > blockquote {
 /* ------------------------------ headings ---------------------- */
 
 /* Section labels sit on a rule that runs the width of the column. */
+/* Headings balance their last line instead of dropping one short word;
+   prose avoids a lone word at the end of a paragraph. Both are ignored
+   by browsers that do not know them, so neither is load-bearing. */
+h1, h2, h3, h4 { text-wrap: balance; }
+main p, .log p { text-wrap: pretty; }
+
+/* Reference numbers, dates and durations line up in a column, so they
+   get the face's tabular figures rather than proportional ones. */
+.pub::before, .entries .date, .cv-item .when, .log .when, .paper-count {
+    font-variant-numeric: tabular-nums;
+}
+
 h2 {
     scroll-margin-top: 3.5rem;
     margin: 3rem auto 1.1rem;
     padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--rule);
     font-family: var(--mono);
-    font-size: 0.76rem;
+    font-size: var(--label-md);
     font-weight: 500;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -467,7 +517,7 @@ h3 {
 h4 {
     margin: 2rem auto 0.4rem;
     font-family: var(--mono);
-    font-size: 0.7rem;
+    font-size: var(--label-sm);
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -539,7 +589,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
 .caption {
     margin: 0.5rem 0 0;
     font-family: var(--mono);
-    font-size: 0.66rem;
+    font-size: var(--label-xs);
     line-height: 1.5;
     letter-spacing: 0.03em;
     color: var(--muted);
@@ -552,7 +602,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
     align-items: flex-start;
     gap: 0.3rem;
     margin-top: 0.9rem;
-    font-size: 0.72rem;
+    font-size: var(--label-sm);
 }
 
 .contact {
@@ -563,7 +613,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
     padding: 0;
     margin: 1rem 0 0;
     font-family: var(--mono);
-    font-size: 0.68rem;
+    font-size: var(--label-sm);
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
@@ -587,7 +637,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
     display: inline;
     margin-right: 0.45rem;
     font-family: var(--mono);
-    font-size: 0.66rem;
+    font-size: var(--label-sm);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink);
@@ -626,14 +676,14 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.4rem 0.5rem;
-    max-width: 44rem;
+    max-width: var(--measure);   /* was 44rem, which overhung the column */
     margin: 2.8rem auto 1.6rem;
     padding-bottom: 0.9rem;
     border-bottom: 1px solid var(--rule);
 }
 .filterbar button {
     font-family: var(--mono);
-    font-size: 0.66rem;
+    font-size: var(--label-sm);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--muted);
@@ -664,7 +714,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
 .more {
     display: none;                 /* revealed only when JS is running */
     font-family: var(--mono);
-    font-size: 0.62rem;
+    font-size: var(--label-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
@@ -699,10 +749,10 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
     font-size: 1.1rem;
 }
 .paper-dialog p { text-align: left; margin-bottom: 0.9rem; }
-.paper-dialog .links { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.paper-dialog .links { font-family: var(--mono); font-size: var(--label-xs); letter-spacing: 0.1em; text-transform: uppercase; }
 .paper-dialog .close {
     font-family: var(--mono);
-    font-size: 0.64rem;
+    font-size: var(--label-sm);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--paper);
@@ -739,7 +789,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
     left: 0;
     top: 0.2rem;
     font-family: var(--mono);
-    font-size: 0.74rem;
+    font-size: var(--label-sm);
     color: var(--accent);
 }
 
@@ -747,7 +797,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
     display: block;
     margin: 0.25rem 0 0.4rem;
     font-family: var(--mono);
-    font-size: 0.68rem;
+    font-size: var(--label-sm);
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -787,7 +837,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
 .pub .links {
     margin: 0;
     font-family: var(--mono);
-    font-size: 0.64rem;
+    font-size: var(--label-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     text-align: left;
@@ -808,7 +858,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
     max-width: var(--measure);
     margin: -0.9rem auto 1.5rem;
     font-family: var(--mono);
-    font-size: 0.7rem;
+    font-size: var(--label-xs);
     letter-spacing: 0.08em;
     color: var(--muted);
     text-align: left;
@@ -825,7 +875,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
     margin: 0 auto 1.5rem;
     max-width: var(--measure);
     font-family: var(--mono);
-    font-size: 0.66rem;
+    font-size: var(--label-xs);
     letter-spacing: 0.04em;
     color: var(--muted);
     text-align: left;
@@ -847,7 +897,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
 .entries .date {
     flex: 0 0 4.5rem;
     font-family: var(--mono);
-    font-size: 0.68rem;
+    font-size: var(--label-sm);
     letter-spacing: 0.06em;
     color: var(--muted);
 }
@@ -873,7 +923,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
     display: block;
     margin-bottom: 0.8rem;
     font-family: var(--mono);
-    font-size: 0.66rem;
+    font-size: var(--label-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--accent);
@@ -896,7 +946,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
 .log .tldr .k {
     margin-right: 0.45rem;
     font-family: var(--mono);
-    font-size: 0.64rem;
+    font-size: var(--label-xs);
     letter-spacing: 0.12em;
     color: var(--accent);
 }
@@ -914,7 +964,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
 .cv-item .when {
     padding-top: 0.3rem;
     font-family: var(--mono);
-    font-size: 0.68rem;
+    font-size: var(--label-sm);
     letter-spacing: 0.06em;
     color: var(--muted);
 }
@@ -929,7 +979,7 @@ hr { margin: 3rem auto; border: 0; border-top: 1px solid var(--rule); max-width:
 /* Curriculum rows on the teaching page. */
 .cv-item .topics {
     font-family: var(--mono);
-    font-size: 0.64rem;
+    font-size: var(--label-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--accent);
@@ -986,7 +1036,6 @@ footer {
     color: var(--muted);
     text-align: center;
 }
-.keywords { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.05em; line-height: 1.7; }
 
 .skip { position: absolute; left: -9999px; }
 .skip:focus {
@@ -1004,16 +1053,7 @@ footer {
     /* Justified text on a narrow measure leaves rivers of space. */
     main p, .log p { text-align: left; hyphens: manual; }
 
-    /* Nav: short labels, and links tall enough to hit with a thumb. The
-       dropped word stays readable to screen readers. */
-    .nav-long {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-    }
+    /* Links tall enough to hit with a thumb. */
     #sitenav ul { gap: 0 1.1rem; padding: 0.15rem 0; }
     #sitenav a:link, #sitenav a:visited {
         display: inline-block;
@@ -1040,6 +1080,12 @@ footer {
 
     /* Other small targets. */
     .more { padding: 0.5rem 0.8rem; }
+    .pub .links { line-height: 1; }
+    .pub .links a, .paper-dialog .links a {
+        display: inline-block;
+        padding: 0.55rem 0.5rem 0.5rem 0;
+    }
+    .paper-dialog .close { padding: 0.6rem 1.1rem; }
     #theme-toggle { top: 0.35rem; right: -0.45rem; padding: 0.7rem 0.6rem; }
     .contact { gap: 0.15rem; }
     .contact li a { display: inline-block; padding: 0.3rem 0; }
