@@ -120,8 +120,21 @@
         var buttons = Array.prototype.slice.call(filterbar.querySelectorAll('button'));
         var papers = Array.prototype.slice.call(document.querySelectorAll('#papers .pub'));
         var empty = document.getElementById('no-papers');
+        var count = document.querySelector('.paper-count');
 
-        function applyFilter(tag) {
+        // Fix each entry's reference number once, in document order, so it
+        // does not change when a filter hides the entries above it.
+        papers.forEach(function (p, i) {
+            p.setAttribute('data-n', i + 1);
+        });
+
+        function applyFilter(tag, animate) {
+            // Let the motion layer measure where everything is before the
+            // list changes. It does nothing if that layer never loaded.
+            if (animate) {
+                document.dispatchEvent(new CustomEvent('papers:beforefilter'));
+            }
+
             var shown = 0;
             papers.forEach(function (p) {
                 var on = tag === 'all' ||
@@ -135,21 +148,44 @@
                     b.getAttribute('data-filter') === tag ? 'true' : 'false');
             });
             if (empty) { empty.hidden = shown !== 0; }
+
+            // Say how much of the work is on screen: six of seventeen is a
+            // selection, and the visitor should be able to tell.
+            if (count) {
+                count.textContent = shown === papers.length
+                    ? 'Showing all ' + papers.length + ' papers'
+                    : 'Showing ' + shown + ' of ' + papers.length + ' papers';
+            }
+
+            if (animate) {
+                document.dispatchEvent(new CustomEvent('papers:afterfilter'));
+            }
         }
 
         buttons.forEach(function (b) {
             b.addEventListener('click', function () {
                 var tag = b.getAttribute('data-filter');
-                applyFilter(tag);
+                applyFilter(tag, true);
                 history.replaceState(null, '', tag === 'selected' ? '#papers' : '#' + tag);
             });
         });
 
         // A link like index.html#tabular opens on that tag; anything else
-        // opens on Selected.
-        var wanted = window.location.hash.slice(1);
-        var known = buttons.some(function (b) { return b.getAttribute('data-filter') === wanted; });
-        applyFilter(wanted && known ? wanted : 'selected');
+        // opens on Selected. A shared tag link also scrolls down to the
+        // list, since the filter bar sits well below the fold.
+        function fromHash(scroll) {
+            var wanted = window.location.hash.slice(1);
+            var known = buttons.some(function (b) {
+                return b.getAttribute('data-filter') === wanted;
+            });
+            applyFilter(wanted && known ? wanted : 'selected', false);
+            if (scroll && wanted && known && wanted !== 'selected') {
+                filterbar.scrollIntoView({ block: 'start' });
+            }
+        }
+
+        fromHash(true);
+        window.addEventListener('hashchange', function () { fromHash(true); });
     }
 
     /* ---------------------------------------------------------------
